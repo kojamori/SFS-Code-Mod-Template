@@ -17,7 +17,7 @@ TBD
 
 If you encounter any issues or have suggestions for improvement, please feel free to reach out through any of the following channels:
 
-- **GitHub Issues**: Report bugs or request features on the [GitHub repository](https://github.com/kojamori/modNameId/issues).
+- **GitHub Issues**: Report bugs or request features on the [GitHub repository](https://github.com/kojamori/generatedModNameId/issues).
   - Tag your issue with the appropriate label (e.g., bug, enhancement, question) to help me categorise and address it effectively.
 - **Discord or SFS Forums**: You can reach out to me on [social media](#social-media), preferably through the [SFS Modding Guide discord server](#discord).
 
