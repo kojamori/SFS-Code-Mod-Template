@@ -1,3 +1,9 @@
+<!--#if (false)-->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright © 2026 kojamori.  -->
+<!--#endif-->
+<!-- Made using SFS Code Mod Template v2.0.0 -->
+
 <Solution>
   <Project Path="generatedModNameId.csproj"/>
 </Solution>

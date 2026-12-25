@@ -1,0 +1,77 @@
+<!--#if (false)-->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright © 2026 kojamori.  -->
+<!--#endif-->
+<!-- Made using SFS Code Mod Template v2.0.0 -->
+
+<Project>
+  <PropertyGroup>
+      <!-- === Settings == -->
+      <!-- These are the only things you should be changing -->
+      <AutoCopyMod>generatedAutoCopyMod</AutoCopyMod>
+      <AutoCopyPdb>generatedAutoCopyPdb</AutoCopyPdb>
+      <ImplicitModReferences>generatedImplicitModReferences</ImplicitModReferences>
+      <PubliciseSFS>generatedPubliciseSFS</PubliciseSFS>
+      <PubliciseMods>generatedPubliciseMods</PubliciseMods>
+      <FallbackSteamPath>UnknownSteamPath</FallbackSteamPath>
+      <!-- =============== -->
+  </PropertyGroup>
+
+  <!-- OS Detection -->
+  <PropertyGroup>
+      <IsWindows>$([System.OperatingSystem]::IsWindows())</IsWindows>
+      <IsMacOS>$([System.OperatingSystem]::IsMacOS())</IsMacOS>
+      <IsLinux>$([System.OperatingSystem]::IsLinux())</IsLinux>
+
+      <OperatingSystem Condition="'$(IsWindows)' == 'true'">Windows</OperatingSystem>
+      <OperatingSystem Condition="'$(IsMacOS)' == 'true'">MacOS</OperatingSystem>
+      <OperatingSystem Condition="'$(IsLinux)' == 'true'">Linux</OperatingSystem>
+  </PropertyGroup>
+
+  <!-- User Profile Home Path -->
+  <PropertyGroup>
+      <!-- Credits to https://cazzulino.com for this! -->
+      <UserProfileHome Condition="'$([MSBuild]::IsOSUnixLike())' == 'true'">$(HOME)</UserProfileHome>
+      <UserProfileHome Condition="'$([MSBuild]::IsOSUnixLike())' != 'true'">$(USERPROFILE)</UserProfileHome>
+  </PropertyGroup>
+
+  <!-- Steam Path Resolution -->
+  <PropertyGroup>
+      <!-- 64 bit Windows path -->
+      <DirtySteamPath Condition="$(IsWindows)">$([MSBuild]::GetRegistryValue(`HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam`, `InstallPath`))</DirtySteamPath>
+      <!-- 32 bit Windows path -->
+      <DirtySteamPath Condition="'$(DirtySteamPath)' == '' And $(IsWindows)">$([MSBuild]::GetRegistryValue(`HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam`, `InstallPath`))</DirtySteamPath>
+
+      <!-- MacOS typical steam path -->
+      <DirtySteamPath Condition="'$(DirtySteamPath)' == '' And Exists('$(UserProfileHome)/Library/Application Support/Steam')">$(UserProfileHome)/Library/Application Support/Steam</DirtySteamPath>
+
+      <!-- Linux path 1 (Flatpak) -->
+      <DirtySteamPath Condition="'$(DirtySteamPath)' == '' And Exists('$(UserProfileHome)/.var/app/com.valvesoftware.Steam/.local/share/Steam/')">$(UserProfileHome)/.var/app/com.valvesoftware.Steam/.local/share/Steam</DirtySteamPath>
+
+      <!-- Linux path 2 (Native) -->
+      <DirtySteamPath Condition="'$(DirtySteamPath)' == '' And Exists('$(UserProfileHome)/.local/share/Steam')">$(UserProfileHome)/.local/share/Steam</DirtySteamPath>
+
+      <!-- Linux path 3 (Symlink) -->
+      <DirtySteamPath Condition="'$(DirtySteamPath)' == '' And Exists('$(UserProfileHome)/.steam/steam')">$(UserProfileHome)/.steam/steam</DirtySteamPath>
+
+      <ResolvedSteamPath Condition="'$(DirtySteamPath)' != ''">$(DirtySteamPath)</ResolvedSteamPath>
+      <ResolvedSteamPath Condition="'$(DirtySteamPath)' == ''">$(FallbackSteamPath)</ResolvedSteamPath>
+      <SteamPath>$([System.String]::Copy('$(ResolvedSteamPath)').Replace('\', '/'))</SteamPath>
+  </PropertyGroup>
+
+  <!-- Common Paths -->
+  <PropertyGroup>
+      <!-- SFS Path: Verified for Windows and MacOS, linux untested -->
+      <SFSPath>$(SteamPath)/steamapps/common/Spaceflight Simulator/Spaceflight Simulator Game</SFSPath>
+      <!-- MacOS does not have spaces -->
+      <SFSPath Condition="$(IsMacOS)">$(SteamPath)/steamapps/common/Spaceflight Simulator/SpaceflightSimulatorGame.app</SFSPath>
+
+      <!-- Managed Folder: Verified for Windows and MacOS, linux untested -->
+      <ManagedFolder>$(SFSPath)/Spaceflight Simulator_Data/Managed</ManagedFolder>
+      <!-- MacOS (Contents/Resources/Data/Managed inside the .app bundle) -->
+      <ManagedFolder Condition="$(IsMacOS)">$(SFSPath)/Contents/Resources/Data/Managed</ManagedFolder>
+
+      <!-- Mods Folder: Verified for Windows and MacOS, linux untested -->
+      <ModsFolder>$(SFSPath)/Mods</ModsFolder>
+  </PropertyGroup>
+</Project>

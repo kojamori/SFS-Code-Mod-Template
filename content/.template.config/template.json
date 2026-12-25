@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright © 2026 kojamori.
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "kojamori",
@@ -16,9 +18,10 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The ModNameID for the mod. This is used as the unique identifier for the mod. It should not contain spaces or special characters. If left empty, the project name will be used as the ModNameID.",
+      "description": "Unique identifier for the mod (`Mod.ModNameID`). Should not contain spaces or special characters. Defaults to the project name.",
       "displayName": "Mod Name ID"
     },
+
     "generatedModNameId": {
       "type": "generated",
       "generator": "coalesce",
@@ -34,9 +37,10 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The display name for the mod; what users will see in the in-game mod list. If left empty, the Mod Name ID will be used as the display name.",
+      "description": "Display name shown in-game. Defaults to Mod Name ID.",
       "displayName": "Mod Display Name"
     },
+
     "generatedModDisplayName": {
       "type": "generated",
       "generator": "coalesce",
@@ -53,7 +57,7 @@
       "datatype": "string",
       "defaultValue": "",
       "replaces": "author",
-      "description": "The author of the mod. This is used in the mod's metadata and is displayed in the game.",
+      "description": "Author of the mod. Displayed in-game.",
       "displayName": "Author"
     },
 
@@ -62,7 +66,7 @@
       "datatype": "string",
       "defaultValue": "1.0.0",
       "replaces": "modVersion",
-      "description": "The version of the mod.",
+      "description": "Version string for the mod. Used in dependency loading and displayed in-game.",
       "displayName": "Mod Version"
     },
 
@@ -71,7 +75,7 @@
       "datatype": "string",
       "defaultValue": "",
       "replaces": "modDescription",
-      "description": "A brief description of the mod. This is displayed in the in-game mod list.",
+      "description": "Brief description displayed in the in-game mod list.",
       "displayName": "Mod Description"
     },
 
@@ -80,17 +84,18 @@
       "datatype": "string",
       "defaultValue": "1.6.00.16",
       "replaces": "minimumGameVersion",
-      "description": "The minimum game version required for the mod to work. Note this has no effect on the mod's compatibility with the game; it is purely informational.",
+      "description": "Minimum required game version (informational only, doesn't enforce compatibility).",
       "displayName": "Minimum Game Version"
     },
 
     "autoCopyMod": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "false",
-      "description": "Whether to automatically copy the built mod DLL into the SFS mods folder.",
-      "displayName": "Automatic DLL Copying"
+      "defaultValue": "true",
+      "description": "Whether to automatically copy the built mod DLL into the SFS mods folder. Overwrites existing files.",
+      "displayName": "Automatic Mod DLL Copying"
     },
+
     "generatedAutoCopyMod": {
       "type": "generated",
       "generator": "casing",
@@ -104,10 +109,11 @@
     "autoCopyPdb": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "false",
-      "description": "Whether to automatically copy the built mod DLL's .pdb (Program Database) into the mod folder for debugging.",
-      "displayName": "Automatic PDB Copying"
+      "defaultValue": "true",
+      "description": "Whether to automatically copy the built mod DLL's .pdb (Program Database) into the mod folder for debugging. Overwrites existing files.",
+      "displayName": "Automatic Mod PDB Copying"
     },
+
     "generatedAutoCopyPdb": {
       "type": "generated",
       "generator": "casing",
@@ -116,6 +122,88 @@
         "toLower": true
       },
       "replaces": "generatedAutoCopyPdb"
+    },
+
+    "implicitModReferences": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Whether to implicitly reference the DLLs for other SFS code mods.",
+      "displayName": "Implicit Mod References"
+    },
+
+    "generatedImplicitModReferences": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "implicitModReferences",
+        "toLower": true
+      },
+      "replaces": "generatedImplicitModReferences"
+    },
+
+    "publiciseSFS": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Whether to publicise (expose private and internal types and members) Assembly-CSharp via https://github.com/BepInEx/BepInEx.AssemblyPublicizer",
+      "displayName": "Publicise SFS"
+    },
+
+    "generatedPubliciseSFS": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "publiciseSFS",
+        "toLower": true
+      },
+      "replaces": "generatedPubliciseSFS"
+    },
+
+    "publiciseMods": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Whether to publicise (expose private and internal types and members) all mod DLLs via https://github.com/BepInEx/BepInEx.AssemblyPublicizer",
+      "displayName": "Publicise Mods"
+    },
+
+    "generatedPubliciseMods": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "publiciseMods",
+        "toLower": true
+      },
+      "replaces": "generatedPubliciseMods"
+    },
+    
+    "copyrightHolder": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "",
+      "description": "Copyright holder for the mod to be used in license files where applicable. Defaults to the author.",
+      "displayName": "Copyright Holder"
+    },
+
+    "generatedCopyrightHolder": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "source": "copyrightHolder,author",
+        "sourceVariableName": "copyrightHolder",
+        "fallbackVariableName": "author"
+      },
+      "replaces": "generatedCopyrightHolder"
+    },
+
+    "copyrightYear": {
+      "type": "generated",
+      "generator": "now",
+      "parameters": {
+        "format": "yyyy"
+      },
+      "replaces": "copyrightYear"
     },
 
     "licenseType": {
@@ -164,50 +252,218 @@
           "description": "No license. The mod will not include a license file."
         }
       ],
-      "replaces": "licenseType",
-      "description": "The open source license type for the mod. This is used in the mod's metadata.",
+      "description": "The open source license type for the mod.",
       "displayName": "License Type"
+    },
+
+    "includeCopyrightHeaders": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Whether to include copyright headers in template source files customised to your selected license.",
+      "displayName": "Include Copyright Headers"
+    },
+
+    "spdxLine": {
+      "type": "generated",
+      "generator": "switch",
+      "parameters": {
+        "evaluator": "C++",
+        "datatype": "string",
+        "cases": [
+          { "condition": "(!includeCopyrightHeaders || licenseType == 'none')", "value": "" },
+          { "condition": "(licenseType == 'MIT')", "value": "// SPDX-License-Identifier: MIT" },
+          { "condition": "(licenseType == 'LGPL (v3)')", "value": "// SPDX-License-Identifier: LGPL-3.0-or-later" },
+          { "condition": "(licenseType == 'GPL (v3)')", "value": "// SPDX-License-Identifier: GPL-3.0-or-later" },
+          { "condition": "(licenseType == 'AGPL (v3)')", "value": "// SPDX-License-Identifier: AGPL-3.0-or-later" },
+          { "condition": "(licenseType == 'apache2.0')", "value": "// SPDX-License-Identifier: Apache-2.0" },
+          { "condition": "(licenseType == 'mozilla2.0')", "value": "// SPDX-License-Identifier: MPL-2.0" },
+          { "condition": "(licenseType == 'unlicense')", "value": "// SPDX-License-Identifier: Unlicense" }
+        ]
+      }
+    },
+
+    "copyrightLine": {
+      "type": "generated",
+      "generator": "switch",
+      "parameters": {
+        "evaluator": "C++",
+        "datatype": "string",
+        "cases": [
+          { "condition": "(!includeCopyrightHeaders || licenseType == 'none' || licenseType == 'unlicense')", "value": "" },
+          { "condition": "(true)", "value": "// Copyright © " }
+        ]
+      }
+    },
+
+    "copyrightLineWithYear": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          { "type": "ref", "value": "copyrightLine" },
+          { "type": "ref", "value": "copyrightYear" }
+        ],
+        "separator": "",
+        "removeEmptyValues": false
+      }
+    },
+
+    "copyrightLineFull": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          { "type": "ref", "value": "copyrightLineWithYear" },
+          { "type": "ref", "value": "generatedCopyrightHolder" }
+        ],
+        "separator": " ",
+        "removeEmptyValues": true
+      }
+    },
+
+    "licenseNoticeBody": {
+      "type": "generated",
+      "generator": "switch",
+      "parameters": {
+        "evaluator": "C++",
+        "datatype": "string",
+        "cases": [
+          { "condition": "(!includeCopyrightHeaders)", "value": "" },
+          {
+            "condition": "(licenseType == 'apache2.0')",
+            "value": "//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//     https://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License."
+          },
+          {
+            "condition": "(licenseType == 'mozilla2.0')",
+            "value": "//\n// This Source Code Form is subject to the terms of the Mozilla Public\n// License, v. 2.0. If a copy of the MPL was not distributed with this\n// file, You can obtain one at https://mozilla.org/MPL/2.0/."
+          },
+          {
+            "condition": "(licenseType == 'LGPL (v3)')",
+            "value": "//\n// This program is free software: you can redistribute it and/or modify\n// it under the terms of the GNU Lesser General Public License as published by\n// the Free Software Foundation, either version 3 of the License, or\n// (at your option) any later version.\n//\n// This program is distributed in the hope that it will be useful,\n// but WITHOUT ANY WARRANTY; without even the implied warranty of\n// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n// GNU Lesser General Public License for more details.\n//\n// You should have received a copy of the GNU Lesser General Public License\n// along with this program. If not, see <https://www.gnu.org/licenses/>."
+          },
+          {
+            "condition": "(licenseType == 'GPL (v3)')",
+            "value": "//\n// This program is free software: you can redistribute it and/or modify\n// it under the terms of the GNU General Public License as published by\n// the Free Software Foundation, either version 3 of the License, or\n// (at your option) any later version.\n//\n// This program is distributed in the hope that it will be useful,\n// but WITHOUT ANY WARRANTY; without even the implied warranty of\n// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n// GNU General Public License for more details.\n//\n// You should have received a copy of the GNU General Public License\n// along with this program. If not, see <https://www.gnu.org/licenses/>."
+          },
+          {
+            "condition": "(licenseType == 'AGPL (v3)')",
+            "value": "//\n// This program is free software: you can redistribute it and/or modify\n// it under the terms of the GNU Affero General Public License as published by\n// the Free Software Foundation, either version 3 of the License, or\n// (at your option) any later version.\n//\n// This program is distributed in the hope that it will be useful,\n// but WITHOUT ANY WARRANTY; without even the implied warranty of\n// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n// GNU Affero General Public License for more details.\n//\n// You should have received a copy of the GNU Affero General Public License\n// along with this program. If not, see <https://www.gnu.org/licenses/>."
+          },
+          { "condition": "(true)", "value": "" }
+        ]
+      }
+    },
+
+    "generatedCopyrightHeader": {
+      "type": "generated",
+      "generator": "join",
+      "replaces": "// GENERATED_COPYRIGHT_HEADER",
+      "parameters": {
+        "symbols": [
+          { "type": "ref", "value": "spdxLine" },
+          { "type": "ref", "value": "copyrightLineFull" },
+          { "type": "ref", "value": "licenseNoticeBody" }
+        ],
+        "separator": "\n",
+        "removeEmptyValues": true
+      }
     },
 
     "harmony": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Whether to include Harmony boilerplate in the mod. Harmony is a library for patching .NET methods at runtime, allowing mods to modify the behavior of the game without modifying its source code.",
+      "description": "Whether to include Harmony patching boilerplate with `PatchAll()` in `Early_Load()`. See https://github.com/pardeike/harmony for info about Harmony.",
       "displayName": "Include Harmony Boilerplate"
     },
 
-    "implicitManagedReferences": {
+    "updateBoilerplate": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Whether to implicitly include all managed DLLs as references. If set to false, only Assembly-CSharp.dll, UnityEngine.dll, 0Harmony.dll and UnityEngine.CoreModule.dll will be included as references. This can reduce naming conflicts.",
-      "displayName": "Include Implicit Managed References"
+      "description": "Whether to include UITools auto-update boilerplate by implementing IUpdatableMod. See https://github.com/VerdiX094/UITools for details.",
+      "displayName": "Include Automatic DLL & PDB Updating Boilerplate"
     },
-    
-    "generatedImplicitManagedReferences": {
+
+    "UpdatableInterface": {
       "type": "generated",
-      "generator": "casing",
+      "generator": "switch",
+      "replaces": "/*:IUpdatableMod*/",
       "parameters": {
-        "source": "implicitManagedReferences",
-        "toLower": true
-      },
-      "replaces": "generatedImplicitManagedReferences"
+        "evaluator": "C++",
+        "cases": [
+          { "condition": "(updateBoilerplate)", "value": ", IUpdatableMod" },
+          { "condition": "(!updateBoilerplate)", "value": "" }
+        ]
+      }
     },
 
     "fileScopedNamespace": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "false",
-      "description": "Whether to make the entrypoint class file use a file-scoped namespace.",
+      "description": "Whether to use C# 10+ file-scoped namespace syntax (`namespace X;`) instead of block syntax.",
       "displayName": "File-scoped Namespace"
+    },
+
+    "NamespaceEnd": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "/*:NamespaceEnd*/",
+      "parameters": {
+        "evaluator": "C++",
+        "cases": [
+          { "condition": "(fileScopedNamespace)", "value": ";\n" },
+          { "condition": "(!fileScopedNamespace)", "value": "" }
+        ]
+      }
+    },
+
+    "NamespaceOpenBrace": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "/*:NamespaceOpen*/",
+      "parameters": {
+        "evaluator": "C++",
+        "cases": [
+          { "condition": "(fileScopedNamespace)", "value": "" },
+          { "condition": "(!fileScopedNamespace)", "value": "{" }
+        ]
+      }
+    },
+
+    "NamespaceCloseBrace": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "/*:NamespaceClose*/",
+      "parameters": {
+        "evaluator": "C++",
+        "cases": [
+          { "condition": "(fileScopedNamespace)", "value": "" },
+          { "condition": "(!fileScopedNamespace)", "value": "}" }
+        ]
+      }
+    },
+
+    "NamespaceIndent": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "/*~*/",
+      "parameters": {
+        "evaluator": "C++",
+        "cases": [
+          { "condition": "(fileScopedNamespace)", "value": "" },
+          { "condition": "(!fileScopedNamespace)", "value": "    " }
+        ]
+      }
     },
 
     "entrypointClassName": {
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "Entrypoint",
-      "description": "The name of the entrypoint class.",
+      "description": "The name of the mod's entrypoint class.",
       "displayName": "Entrypoint Class Name",
       "replaces": "entrypointClassName",
       "fileRename": "entrypointClassName"
@@ -217,7 +473,7 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The assembly name for the generated project. If left empty, the Mod Name ID will be used as the assembly name.",
+      "description": "The assembly name for the generated project. If not specified, .NET defaults this to the project name.",
       "displayName": "Assembly Name"
     },
     
@@ -225,9 +481,10 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The root namespace of the assembly. Defaults to the ModNameID if left empty.",
+      "description": "The root namespace of the assembly. Defaults to the Mod Name ID.",
       "displayName": "Root Namespace"
     },
+
     "generatedRootNamespace": {
       "type": "generated",
       "generator": "coalesce",
@@ -243,9 +500,10 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The description in the mod's README. Defaults to the mod description.",
+      "description": "The description used in the generated README. Defaults to Mod Description.",
       "displayName": "README Description"
     },
+
     "generatedReadMeDescription": {
       "type": "generated",
       "generator": "coalesce",
@@ -269,7 +527,7 @@
       "type": "parameter",
       "datatype": "string",
       "defaultValue": "",
-      "description": "The Discord invite link for the mod's server. This is displayed in the socials section of the README.",
+      "description": "The discord invite link to be displayed in the socials section of the README.",
       "displayName": "Discord Invite Link",
       "replaces": "discordLink"
     },
@@ -278,52 +536,16 @@
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "false",
-      "description": "Whether to include a section and link to the SFS Modding Guide (SMG) in the README.",
+      "description": "Whether to include link to SFS Modding Guide (https://kojamori.github.io/SFS-Modding-Guide/) in the README.",
       "displayName": "Credit SFS Modding Guide in README"
-    },
-
-    "copyrightHolder": {
-      "type": "parameter",
-      "datatype": "string",
-      "defaultValue": "",
-      "description": "The copyright holder for the mod to be used in the license. Defaults to the author.",
-      "displayName": "Copyright Holder"
-    },
-    
-    "generatedCopyrightHolder": {
-      "type": "generated",
-      "generator": "coalesce",
-      "parameters": {
-        "source": "copyrightHolder,author",
-        "sourceVariableName": "copyrightHolder",
-        "fallbackVariableName": "author"
-      },
-      "replaces": "generatedCopyrightHolder"
-    },
-
-    "copyrightYear": {
-      "type": "generated",
-      "generator": "now",
-      "replaces": "copyrightYear",
-      "parameters": {
-        "format": "yyyy"
-      }
     },
 
     "git": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "true",
-      "description": "Whether to initialize a local Git repository in the generated project folder.",
-      "displayName": "Initialize Git Repository"
-    },
-
-    "updateBoilerplate": {
-      "type": "parameter",
-      "datatype": "bool",
       "defaultValue": "false",
-      "description": "Whether to include the boilerplate code for automatic updating using Neptune-Sky's UITools' IUpdatable interface. Details at https://github.com/cucumber-sp/UITools.",
-      "displayName": "Include Automatic DLL Updating Boilerplate (Deprecated)"
+      "description": "Whether to initialise a local Git repository in the generated project folder.",
+      "displayName": "Initialise Git Repository"
     }
   },
   "sources": [
@@ -446,7 +668,7 @@
     {
       "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
       "condition": "(git)",
-      "description": "Initialize local Git repository",
+      "description": "Initialise local Git repository",
       "manualInstructions": [
         {
           "text": "Run 'git init'."

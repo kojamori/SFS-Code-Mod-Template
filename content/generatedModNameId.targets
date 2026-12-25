@@ -1,0 +1,47 @@
+<!--#if (false)-->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright © 2026 kojamori.  -->
+<!--#endif-->
+<!-- Made using SFS Code Mod Template v2.0.0 -->
+
+<Project>
+  <!-- Publiciser -->
+  <ItemGroup Condition="'$(PubliciseSFS)' == 'true' Or '$(PubliciseMods)' == 'true'">
+      <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Debugging logs -->
+  <Target Name="VerifyPaths" BeforeTargets="CoreCompile;PrepareForBuild">
+      <Message Text="Operating System: $(OperatingSystem)" Importance="High" />
+      <Message Text="Steam path resolved to: $(SteamPath)" Importance="High" />
+      <Message Text="Spaceflight Simulator path resolved to: $(SFSPath)" Importance="High" />
+      <Message Text="Managed folder resolved to: $(ManagedFolder)" Importance="High" />
+      <Message Text="Mods folder resolved to: $(ModsFolder)" Importance="High" />
+  </Target>
+
+  <Target Name="VerifyInstallation" BeforeTargets="Build">
+      <Error
+          Condition="!Exists('$(ManagedFolder)')"
+          Text="
+          Spaceflight Simulator installation could not be found. 
+          Edit FallbackSteamPath in $(AssemblyName).props or install the game through Steam.
+          " 
+      />
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="Build" Condition="Exists('$(SFSPath)') And '$(AutoCopyMod)' == 'true'">
+      <MakeDir Directories="$(ModsFolder)/$(AssemblyName)"
+               Condition="!Exists('$(ModsFolder)/$(AssemblyName)')" />
+
+      <!-- Copy .dll -->
+      <Copy SourceFiles="$(OutputPath)/$(AssemblyName).dll"
+            DestinationFolder="$(ModsFolder)/$(AssemblyName)/"
+            SkipUnchangedFiles="true" />
+
+      <!-- Copy .pdb -->
+      <Copy SourceFiles="$(OutputPath)/$(AssemblyName).pdb"
+            DestinationFolder="$(ModsFolder)/$(AssemblyName)/"
+            SkipUnchangedFiles="true"
+            Condition="'$(AutoCopyPdb)' == 'true' And Exists('$(OutputPath)/$(AssemblyName).pdb')" />
+  </Target>
+</Project>
