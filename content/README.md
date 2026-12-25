@@ -1,44 +1,71 @@
+<!--#if (false)-->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright © 2026 kojamori.  -->
+<!--#endif-->
 # generatedModDisplayName
 
 generatedReadMeDescription
 
-## Requirements and Dependencies
-- SFS vminimumGameVersion on PC 
+## Requirements
 
-## Features and Usage
-
-TBD
+- SFS vminimumGameVersion on PC
+<!--#if (updateBoilerplate) -->
+- [UITools v1.2](https://github.com/VerdiX094/UITools)
+<!--#endif -->
 
 ## Installation
 
 [Code Mod Installation Guide | SFS Modding Guide](https://kojamori.github.io/SFS-Modding-Guide/getting-started/installation/code-mods)
 
-<!--#if (socials) -->
-## Social Media
+## Updating
 
-### Forum Post
+<!--#if (updateBoilerplate) -->
+This mod supports automatic updating via UITools. Otherwise, follow the installation guide above to replace the mod files with the latest version.
+<!--#else -->
+Follow the installation guide above to replace the mod files with the latest version.
+<!--#endif -->
+
+## Features and Usage
 
 TBD
+
+## Support and Contact
+
+TBD
+
+<!--#if (socials) -->
+### Social Media
+
+#### Forum Post
+
+TBD
+
 <!--#endif -->
 <!--#if (discordLink != "" && socials) -->
-### Discord
+#### Discord
+
 discordLink
 
 <!--#endif -->
 <!--#if (creditSmg && socials) -->
-### SFS Modding Guide
+#### SFS Modding Guide
+
 https://github.com/kojamori/SFS-Modding-Guide
 
 <!--#endif -->
-
-## Authorship and Credits
-
-TBD
-
-# Contributing
-
-TBD
-
-# License
+## License
 
 See the [LICENSE](LICENSE) file for details.
+
+## Contributing
+
+TBD
+
+## Authorship & Credits
+
+TBD
+
+### AI Usage Disclaimer
+
+<!-- Remove this section if AI was not used. -->
+TBD
