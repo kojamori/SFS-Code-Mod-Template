@@ -91,7 +91,7 @@
     "autoCopyMod": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "false",
+      "defaultValue": "true",
       "description": "Whether to automatically copy the built mod DLL into the SFS mods folder. Overwrites existing files.",
       "displayName": "Automatic Mod DLL Copying"
     },
@@ -109,7 +109,7 @@
     "autoCopyPdb": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "false",
+      "defaultValue": "true",
       "description": "Whether to automatically copy the built mod DLL's .pdb (Program Database) into the mod folder for debugging. Overwrites existing files.",
       "displayName": "Automatic Mod PDB Copying"
     },
@@ -145,7 +145,7 @@
     "publiciseSFS": {
       "type": "parameter",
       "datatype": "bool",
-      "defaultValue": "false",
+      "defaultValue": "true",
       "description": "Whether to publicise (expose private and internal types and members) Assembly-CSharp via https://github.com/BepInEx/BepInEx.AssemblyPublicizer",
       "displayName": "Publicise SFS"
     },
