@@ -2,7 +2,7 @@
 
 A .NET Framework 4.8 C# project template for creating code (DLL) mods for the video game Spaceflight Simulator (SFS).
 
-**Changes**
+**Changelog**
 TBD
 
 ## Installation
